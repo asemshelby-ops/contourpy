@@ -17,8 +17,9 @@ Here is the same example from the {ref}`line_type` section of the User Guide:
 >>> cont_gen = contour_generator(z=z, line_type="ChunkCombinedOffset")
 >>> lines = cont_gen.lines(0.5)
 >>> lines
-([array([[0.58, 1.], [1., 0.44], [1.38, 1.], [1., 1.36], [0.58, 1.], [2.6, 2.], [3., 1.57]])],
-   [array([0, 5, 7], dtype=uint32)])
+([array([[2.44, 0.], [2., 0.8], [1.96, 1.], [1., 1.89], [0., 1.25], [2., 2.], [2.33, 1.],
+         [3., 0.71]])],
+   [array([0, 5, 8], dtype=uint32)])
 ```
 
 This has a single chunk containing one array of points and one array of offsets. To create
@@ -89,6 +90,7 @@ for this single chunk:
 >>> from shapely import GeometryType, from_ragged_array, unary_union
 >>> points, offsets, outer_offsets = filled[0][0], filled[1][0], filled[2][0]
 >>> polygons = from_ragged_array(GeometryType.POLYGON, points, (offsets, outer_offsets))
+>>> polygons
 [<POLYGON ((0 0, 1 0, 1.667 0, 1.769 1, 1 1.714, 0.167 1, 0 0.5, 0 0), (1 0.4...>
    <POLYGON ((2.2 2, 3 1.13, 3 1.565, 2.6 2, 2.2 2))>]
 ```
@@ -116,7 +118,7 @@ The `shapely.unary_union` approach returns a single MultiPolygon whereas this ap
 a NumPy array containing the single MultiPolygon.
 
 ```{note}
-   If your filled contours have a different line type then you can convert them using
+   If your filled contours have a different fill type then you can convert them using
    {py:func}`~.convert_filled`. If you have more than one chunk you can combine them using
    {py:func}`~.dechunk_filled` or iterate over the chunks, convert one chunk at a time and
    then combine the geometries.
@@ -136,7 +138,7 @@ the bounding box
 
 ```python
 >>> multipolygon.bounds
-bounds (0.0, 0.0, 3.0, 2.0)
+(0.0, 0.0, 3.0, 2.0)
 ```
 
 and whether it contains particular points or not
