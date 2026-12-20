@@ -27,7 +27,7 @@ Create a {py:class}`~.ThreadedContourGenerator` by calling
 >>> cont_gen.thread_count
 4
 >>> cont_gen.chunk_count
-25
+(5, 5)
 ```
 
 Here the 25 chunks will be divided up between the 4 threads.

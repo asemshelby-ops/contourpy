@@ -85,7 +85,7 @@ explained further in {ref}`fill_type`.
 
 ```{note}
    The format of data returned by {py:meth}`~.ContourGenerator.filled` is controlled by
-   the `filled_type` argument passed to {py:func}`~.contour_generator`.
+   the `fill_type` argument passed to {py:func}`~.contour_generator`.
 ```
 
 To calculate multiple sets of filled contours between pairs of adjacent z-levels you can either call

@@ -23,7 +23,7 @@ The returned contour line has two points, from `(0, 0.1)` to `(0.1, 0)`.
 If you contour a z-value of `z=0.01`:
 
 ```python
->>> cont_gen.lines(0.1)
+>>> cont_gen.lines(0.01)
 [array([[0.  , 0.01],
         [0.01, 0.  ]])]
 ```
